@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anneler Günü Kutlu Olsun</title>
+    <style>
+        :root {
+            --primary-color: #ffb6c1; /* Açık Pembe */
+            --secondary-color: #ff69b4; /* Canlı Pembe */
+            --text-color: #4a4a4a;
+            --bg-color: #fff0f5; /* Lavanta Pembesi */
+            --gold: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', serif; /* Şık ve zarif bir font */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Hero (Ana Başlangıç) Bölümü */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Harika bir çiçek görseli, biraz karartılmış */
+            background: linear-gradient(rgba(255, 240, 245, 0.75), rgba(255, 240, 245, 0.85)), url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=2070&auto=format&fit=crop') center/cover;
+            position: relative;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(255, 105, 180, 0.2);
+            animation: fadeInDown 1.5s ease;
+        }
+
+        p.subtitle {
+            font-size: 1.4rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.5s ease 0.5s both;
+            font-family: 'Lato', sans-serif;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+            animation: fadeInUp 1.5s ease 1s both;
+            font-family: 'Lato', sans-serif;
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+        }
+
+        /* Mesaj ve Özellikler Bölümü */
+        .features-section {
+            padding: 100px 20px;
+            background-color: white;
+            text-align: center;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 320px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255,182,193,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.2);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card p {
+            font-family: 'Lato', sans-serif;
+            color: #666;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Mektup / Sürpriz Bölümü */
+        .envelope-section {
+            padding: 120px 20px;
+            background: linear-gradient(135deg, var(--bg-color), white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hidden-message {
+            display: none;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            max-width: 800px;
+            margin-top: 40px;
+            border-top: 5px solid var(--secondary-color);
+            animation: scaleIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--text-color);
+            text-align: center;
+            position: relative;
+        }
+
+        .hidden-message::before {
+            content: '❝';
+            font-size: 5rem;
+            color: var(--primary-color);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        /* Çiçek Yaprağı Animasyonları */
+        .petal {
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+        }
+
+        /* Mobil Uyum */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            p.subtitle { font-size: 1.1rem; }
+            .card { width: 100%; max-width: 350px; }
+            .hidden-message { padding: 30px 20px; font-size: 1.1rem; }
+        }
+    </style>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Düşen Yapraklar (JavaScript ile doldurulacak) -->
+    <div id="petals"></div>
+
+    <section class="hero">
+        <h1>Canım Annem, <br>Anneler Günün Kutlu Olsun</h1>
+        <p class="subtitle">Dünyanın en güzel, en şefkatli ve en güçlü kadınına... Hayatımdaki varlığın benim en büyük şansım ve en büyük gücüm.</p>
+        <a href="#ozellikler" class="btn">Seni Neden Çok Seviyorum? ↓</a>
+    </section>
+
+    <section class="features-section" id="ozellikler">
+        <h2 style="font-size: 2.8rem; color: var(--secondary-color); margin-bottom: 20px;">Senin Hakkında En Sevdiğim Şeyler</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">🌸</div>
+                <h3>Şefkatin</h3>
+                <p>En zor anlarımda sığındığım en güvenli limansın. Senin bir gülüşün, bir dokunuşun tüm dertlerimi unutturmaya yetiyor.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">👑</div>
+                <h3>Gücün</h3>
+                <p>Hayatın zorlukları karşısında dimdik duruşunla, sarsılmaz iradenle bana her zaman ilham ve cesaret veriyorsun.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">❤️</div>
+                <h3>Fedakarlığın</h3>
+                <p>Benim için yaptıklarını, karşılıksız sevgini kelimelerle anlatmak imkansız. Benim için harcadığın emeklerin hakkını asla ödeyemem.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="envelope-section" id="mesaj">
+        <h2 style="font-size: 2.8rem; color: var(--gold); margin-bottom: 30px;">Sana Özel Bir Sürprizim Var</h2>
+        <button class="btn" id="openMessageBtn" style="background-color: var(--gold); box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); padding: 20px 50px; font-size: 1.3rem;">💌 Mektubu Aç</button>
+        
+        <div class="hidden-message" id="hiddenMessage">
+            <strong>Sevgili Anneciğim,</strong><br><br>
+            Bugün senin günün! Hayata gözlerimi açtığım ilk andan itibaren ellerimi hiç bırakmadığın, bana koşulsuz sevgiyi öğrettiğin ve her tökezlediğimde beni sımsıkı sarılıp ayağa kaldırdığın için sana sonsuz teşekkür ederim.<br><br>
+            Bana kattığın her değer, gösterdiğin her doğru yol, bugün olduğum kişiyi şekillendirdi. Senin o sıcacık kalbin dünyadaki her şeyden, tüm mücevherlerden daha değerli benim için.<br><br>
+            Seni kelimelerin tarif edemeyeceği kadar çok seviyorum. Yüzünden gülümsemenin hiç eksik olmadığı, her günün anneler günü tadında geçmesi dileğiyle... <br><br>
+            <em>İyi ki varsın, iyi ki benim canım annemsin! ❤️</em>
+        </div>
+    </section>
+
+    <footer>
+        <p>Sonsuz Sevgiyle Hazırlandı | Anneler Günü Kutlu Olsun</p>
+    </footer>
+
+    <script>
+        // Gizli Mesajı Açma Mantığı
+        const openMessageBtn = document.getElementById('openMessageBtn');
+        const hiddenMessage = document.getElementById('hiddenMessage');
+
+        openMessageBtn.addEventListener('click', () => {
+            hiddenMessage.style.display = 'block';
+            openMessageBtn.style.display = 'none';
+            
+            // Tıklanıldığında ekstra çiçek yaprakları yağdır
+            createPetals(40);
+            
+            // Mesaja yavaşça kaydır
+            setTimeout(() => {
+                hiddenMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        });
+
+        // Çiçek Yaprağı Düşme Animasyonu
+        function createPetals(count) {
+            const petalsContainer = document.getElementById('petals');
+            // Farklı pembe ve beyaz tonları
+            const colors = ['#ffb6c1', '#ff69b4', '#ffc0cb', '#ffe4e1', '#ffffff'];
+            
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                // Rastgele özellikler
+                const size = Math.random() * 15 + 10; // 10px ile 25px arası boyut
+                const left = Math.random() * 100; // Ekranın neresinden düşeceği
+                const duration = Math.random() * 4 + 5; // Düşme süresi (5s - 9s)
+                const delay = Math.random() * 5; // Gecikme süresi
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // CSS stillerini ata
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.left = `${left}vw`;
+                petal.style.backgroundColor = color;
+                petal.style.borderRadius = '50% 0 50% 50%'; // Yaprak görünümü
+                petal.style.boxShadow = '0 0 5px rgba(0,0,0,0.1)';
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+                
+                // Animasyon bitince elementi temizle
+                setTimeout(() => {
+                    petal.remove();
+                }, (duration + delay) * 1000);
+
+                petalsContainer.appendChild(petal);
+            }
+        }
+
+        // Başlangıçta ve sürekli yavaşça yaprak yağdır
+        setInterval(() => {
+            createPetals(2);
+        }, 1000);
+        
+        // Sayfa ilk açıldığında birkaç yaprak düşsün
+        createPetals(15);
+    </script>
+</body>
+</html>
